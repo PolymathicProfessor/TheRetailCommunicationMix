@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail Communication Mix - Interactive Infographic</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 4px solid #667eea;
+        }
+
+        .header h1 {
+            color: #2d3748;
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            color: #4a5568;
+            font-size: 1.2em;
+            font-style: italic;
+        }
+
+        .main-goal {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 2em;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .media-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 25px;
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .media-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+        }
+
+        .media-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid white;
+            padding-bottom: 10px;
+        }
+
+        .media-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .media-box li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .media-box li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .traditional-box {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .new-media-box {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .strategy-card {
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .strategy-card:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .strategy-card h4 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 12px;
+        }
+
+        .strategy-card:hover h4 {
+            color: white;
+        }
+
+        .budget-methods {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .budget-card {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            padding: 25px;
+            border-radius: 12px;
+            color: #2d3748;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        .budget-card h4 {
+            font-size: 1.6em;
+            margin-bottom: 12px;
+            color: #1a202c;
+        }
+
+        .budget-card p {
+            font-size: 1.05em;
+            line-height: 1.7;
+        }
+
+        .key-terms {
+            background: #f7fafc;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 6px solid #667eea;
+            margin-top: 25px;
+        }
+
+        .key-terms h4 {
+            color: #2d3748;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+        }
+
+        .term {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #764ba2;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .term strong {
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .four-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .step {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        .step-number {
+            background: white;
+            color: #667eea;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin: 0 auto 15px;
+        }
+
+        .step h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 3px solid #e2e8f0;
+            color: #4a5568;
+            font-size: 0.95em;
+        }
+
+        .highlight-box {
+            background: #fff5f5;
+            border: 2px solid #fc8181;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .highlight-box h4 {
+            color: #c53030;
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+
+        @media (max-width: 1024px) {
+            .two-column, .strategy-grid, .budget-methods {
+                grid-template-columns: 1fr;
+            }
+            
+            .four-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .four-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+
+        .dimensions-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .dimension {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            color: #2d3748;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 1024px) {
+            .dimensions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dimensions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📢 Retail Communication Mix</h1>
+            <p>Integrated Marketing Communication Strategy</p>
+        </div>
+
+        <div class="main-goal">
+            🎯 ULTIMATE GOAL: Deliver the RIGHT MESSAGE to the RIGHT AUDIENCE through the RIGHT MEDIA at the RIGHT TIME to profit from long-term customer relationships and short-term sales
+        </div>
+
+        <div class="section">
+            <div class="section-title">📊 Five Key Dimensions of Media Elements</div>
+            <div class="dimensions-grid">
+                <div class="dimension">🎭<br>Personalization</div>
+                <div class="dimension">🔄<br>Interactivity</div>
+                <div class="dimension">🎮<br>Message Control</div>
+                <div class="dimension">📚<br>Information Extent</div>
+                <div class="dimension">💰<br>Cost per Exposure</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">💡 New Media Elements</div>
+            <div class="two-column">
+                <div class="media-box new-media-box">
+                    <h3>🌐 Online Media</h3>
+                    <ul>
+                        <li><strong>Websites:</strong> Build brand image, inform customers, sell merchandise</li>
+                        <li><strong>SEO/SEM:</strong> Search Engine Optimization & Marketing</li>
+                        <li><strong>SERP:</strong> Search Engine Results Page</li>
+                        <li><strong>E-mail:</strong> Direct customer communication, promotions, order confirmations</li>
+                        <li><strong>Mobile Marketing:</strong> M-commerce via wireless devices</li>
+                    </ul>
+                </div>
+
+                <div class="media-box new-media-box">
+                    <h3>📱 Social Media</h3>
+                    <ul>
+                        <li><strong>YouTube:</strong> Video sharing, contests, instructional content</li>
+                        <li><strong>Facebook:</strong> 1.5B+ users, interactive fan engagement</li>
+                        <li><strong>Blogs:</strong> Trend communication, word of mouth</li>
+                        <li><strong>Twitter:</strong> Microblog (140 chars), fast-changing info</li>
+                        <li><strong>Sentiment Analysis:</strong> Assess customer attitudes (positive/neutral/negative)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h4>✨ Why Social Media?</h4>
+                <p><strong>Low cost per exposure</strong> compared to traditional media, highly interactive, and allows for real-time customer engagement and feedback</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📺 Traditional Media Elements</div>
+            
+            <div class="strategy-grid">
+                <div class="strategy-card">
+                    <h4>📰 Mass Advertising</h4>
+                    <p>Newspapers, magazines, direct mail, TV, radio, billboards</p>
+                </div>
+                <div class="strategy-card">
+                    <h4>🎁 Sales Promotions</h4>
+                    <p>Coupons, rebates, premiums, special incentives</p>
+                </div>
+                <div class="strategy-card">
+                    <h4>🏪 In-Store Marketing</h4>
+                    <p>POP displays, samples, special events</p>
+                </div>
+                <div class="strategy-card">
+                    <h4>👥 Personal Selling</h4>
+                    <p>Face-to-face customer interactions</p>
+                </div>
+                <div class="strategy-card">
+                    <h4>📣 Public Relations</h4>
+                    <p>Managing communications & relationships</p>
+                </div>
+                <div class="strategy-card">
+                    <h4>🎪 Event Sponsorship</h4>
+                    <p>Cultural, sports, entertainment support</p>
+                </div>
+            </div>
+
+            <div class="key-terms">
+                <h4>📖 Key Traditional Media Terms</h4>
+                <div class="term">
+                    <strong>FSI (Freestanding Insert):</strong> Advertisement printed at retailer's expense, distributed as newspaper insert (also called preprint)
+                </div>
+                <div class="term">
+                    <strong>POP (Point-of-Purchase):</strong> Displays located at checkout or purchase point
+                </div>
+                <div class="term">
+                    <strong>Word of Mouth:</strong> Communication among people about an entity such as retailer, product, or service
+                </div>
+                <div class="term">
+                    <strong>Cooperative (Co-op) Advertising:</strong> Promotional program with vendor and retailer working together
+                </div>
+                <div class="term">
+                    <strong>Cause-Related Marketing:</strong> Commercial activity where businesses and charities partner for mutual benefit
+                </div>
+                <div class="term">
+                    <strong>Product Placement:</strong> Paying to have products in movies, TV programs, or non-traditional situations
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🎯 Four Steps in Developing Communication Programs</div>
+            <div class="four-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Establish Objectives</h4>
+                    <p>Set specific, quantitative goals for communication effects on customer decision-making</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Determine Budget</h4>
+                    <p>Use marginal analysis, objective-and-task, or rule-of-thumb methods</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Allocate Budget</h4>
+                    <p>Distribute to elements, categories, regions using high-assay principle</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>Implement & Evaluate</h4>
+                    <p>Execute program and measure effectiveness through tracking studies</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">💵 Budget-Setting Methods</div>
+            
+            <div class="budget-methods">
+                <div class="budget-card">
+                    <h4>📈 Marginal Analysis</h4>
+                    <p><strong>Economically Correct Method:</strong> Increase promotion spending as long as each additional dollar generates more than a dollar of contribution. Challenge: Hard to know expense-to-sales relationship.</p>
+                </div>
+
+                <div class="budget-card">
+                    <h4>✅ Objective-and-Task</h4>
+                    <p>Establish communication objectives → Determine necessary tasks and costs → Sum total costs = budget. Makes manager judgments explicit.</p>
+                </div>
+
+                <div class="budget-card">
+                    <h4>💰 Affordable Budgeting</h4>
+                    <p><strong>Rule of Thumb:</strong> Forecast sales & expenses (excluding communication) → Remaining amount after desired profit = communication budget.</p>
+                </div>
+
+                <div class="budget-card">
+                    <h4>📊 Percentage-of-Sales</h4>
+                    <p><strong>Rule of Thumb:</strong> Set budget as fixed percentage of forecast sales. Example: Food stores typically use 1.4% of sales.</p>
+                </div>
+
+                <div class="budget-card">
+                    <h4>⚖️ Competitive Parity</h4>
+                    <p><strong>Rule of Thumb:</strong> Set budget so retailer's share of communication expenses equals its market share.</p>
+                </div>
+
+                <div class="budget-card">
+                    <h4>🎯 High-Assay Principle</h4>
+                    <p><strong>Allocation Strategy:</strong> Allocate budget to areas that will yield the greatest return, similar to marginal analysis for allocation decisions.</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h4>⚠️ Problems with Rule-of-Thumb Methods</h4>
+                <p>Don't assume communication expenses stimulate sales. May lead to cutting expenses when sales fall instead of increasing them. Don't allow exploiting unique market opportunities.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📏 Measuring Campaign Effectiveness</div>
+            <div class="key-terms">
+                <h4>🔍 Key Metrics</h4>
+                <div class="term">
+                    <strong>Impressions:</strong> Number of times an ad appears in front of users
+                </div>
+                <div class="term">
+                    <strong>Click-Through Rate (CTR):</strong> Percentage of users who click on ad after viewing
+                </div>
+                <div class="term">
+                    <strong>Relevance:</strong> How useful the ad message is to consumers doing the search
+                </div>
+                <div class="term">
+                    <strong>ROAI (Return on Advertising Investment):</strong> (Net Sales - Advertising Cost) ÷ Advertising Cost
+                </div>
+                <div class="term">
+                    <strong>Tracking Study:</strong> Research method to measure campaign effectiveness over time
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🤝 Vendor vs. Retailer Objectives: Potential Conflicts</div>
+            <div class="strategy-grid">
+                <div class="strategy-card">
+                    <h4>⏰ Time Horizon</h4>
+                    <p><strong>Conflict:</strong> Long-term brand building vs. short-term sales</p>
+                </div>
+                <div class="strategy-card">
+                    <h4>📍 Focus</h4>
+                    <p><strong>Conflict:</strong> Product emphasis vs. store location emphasis</p>
+                </div>
+                <div class="strategy-card">
+                    <h4>📦 Breadth</h4>
+                    <p><strong>Conflict:</strong> Single product line vs. entire merchandise assortment</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Chapter 15: Retail Communication Mix</strong></p>
+            <p>Retail Management | Levy 11th Edition</p>
+            <p style="margin-top: 15px; font-style: italic;">
+                Key Takeaway: Successful IMC integrates multiple communication elements to deliver<br>
+                a comprehensive, consistent message across all retail mix elements and delivery channels
+            </p>
+        </div>
+    </div>
+</body>
+</html>
